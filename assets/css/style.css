@@ -1,0 +1,263 @@
+/* Custom Styles untuk Sistema Informasaun Merkado Dili */
+
+:root {
+    --primary-color: #e32636;
+    /* Timor-Leste Red */
+    --secondary-color: #000000;
+    /* Black */
+    --accent-color: #ffc107;
+    /* Yellow */
+}
+
+/* General */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+/* Navbar */
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+/* Peta */
+#mapid {
+    z-index: 1;
+}
+
+.leaflet-popup-content {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.leaflet-popup-content h6 {
+    margin-bottom: 8px;
+    color: var(--primary-color);
+}
+
+/* Cards */
+.card {
+    border-radius: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* TL Custom Theme Classes */
+.bg-tl {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
+    color: white !important;
+}
+
+.btn-tl {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.btn-tl:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: white;
+}
+
+/* Footer */
+footer a:hover {
+    color: white !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1rem;
+    }
+
+    #mapid {
+        height: 400px !important;
+    }
+}
+
+/* Animasi */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Page Loader */
+html.show-page-loader body {
+    overflow: hidden;
+}
+
+.page-loader {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+html.show-page-loader .page-loader {
+    display: flex;
+}
+
+.page-loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.page-loader-inner {
+    text-align: center;
+    padding: 20px;
+    animation: loaderFadeIn 0.5s ease-out;
+}
+
+.page-loader-logo-wrap {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-loader-logo {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: white;
+    padding: 10px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    animation: loaderLogoPulse 1.8s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+}
+
+.page-loader-ring {
+    position: absolute;
+    inset: 0;
+    border: 3px solid transparent;
+    border-top-color: var(--accent-color);
+    border-right-color: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    animation: loaderSpin 1.2s linear infinite;
+}
+
+.page-loader-ring-2 {
+    inset: 12px;
+    border-top-color: rgba(255, 255, 255, 0.6);
+    border-right-color: transparent;
+    animation: loaderSpin 1.8s linear infinite reverse;
+}
+
+.page-loader-title {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    opacity: 0.95;
+}
+
+.page-loader-bar {
+    width: 200px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    margin: 0 auto 12px;
+    overflow: hidden;
+}
+
+.page-loader-bar-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--accent-color), #fff);
+    border-radius: 4px;
+    animation: loaderProgress 1.8s ease-in-out infinite;
+}
+
+.page-loader-text {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.9rem;
+    margin: 0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: loaderTextBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes loaderFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes loaderLogoPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes loaderSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes loaderProgress {
+    0% {
+        width: 0;
+        margin-left: 0;
+    }
+    50% {
+        width: 70%;
+        margin-left: 15%;
+    }
+    100% {
+        width: 0;
+        margin-left: 100%;
+    }
+}
+
+@keyframes loaderTextBlink {
+    0%, 100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+}
