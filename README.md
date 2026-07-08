@@ -87,11 +87,11 @@ You will need a local web server environment to run PHP and MySQL. We recommend 
 
 > **Home Page & Map View**
 > 
-> *Placeholder for Screenshot - e.g., `![Home Page](assets/images/screenshot1.png)`*
+> ![Home Page](assets/images/screenshot1.png)
 
 > **Admin Dashboard**
 > 
-> *Placeholder for Screenshot - e.g., `![Admin Dashboard](assets/images/screenshot2.png)`*
+> ![Admin Dashboard](assets/images/screenshot2.png)
 
 ---
 
